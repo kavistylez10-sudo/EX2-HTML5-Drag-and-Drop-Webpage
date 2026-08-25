@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EX-2 | HTML5 Drag and Drop Interactive Webpage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="badge">Lab Experiment #2</div>
+      <h1>HTML5 Interactive Drag &amp; Drop Workspace</h1>
+      <p>Demonstration of Native HTML5 Drag and Drop API (DataTransfer, Event Handlers &amp; Dynamic DOM Manipulation)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Instructions Banner -->
+    <div class="instructions-card">
+      <div class="info-icon">💡</div>
+      <div>
+        <strong>How it works:</strong> Click and drag any tech asset or gadget from the <em>Available Inventory</em> on the left and drop it into your <em>Workspace / Selected Items Cart</em> on the right. You can also drag items back to remove them!
+      </div>
+    </div>
+
+    <div class="drag-drop-grid">
+      
+      <!-- Source Zone: Available Items -->
+      <section class="panel source-panel" id="sourcePanel" ondragover="handleDragOver(event)" ondrop="handleDropToSource(event)">
+        <div class="panel-header">
+          <h2>📦 Available Inventory</h2>
+          <span class="count-badge" id="inventoryCount">6 Items Available</span>
+        </div>
+        <p class="panel-hint">Drag any item from here to your workspace</p>
+
+        <div class="items-grid" id="inventoryContainer">
+          
+          <div class="drag-item" id="item-laptop" draggable="true" ondragstart="handleDragStart(event)" ondragend="handleDragEnd(event)" data-name="MacBook Pro M3" data-price="149990" data-category="Computers">
+            <div class="item-icon">💻</div>
+            <div class="item-details">
+              <h4>MacBook Pro M3</h4>
+              <span class="category-tag">Computers</span>
+              <div class="item-price">₹1,49,990</div>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+
+          <div class="drag-item" id="item-smartphone" draggable="true" ondragstart="handleDragStart(event)" ondragend="handleDragEnd(event)" data-name="Google Pixel 9 Pro" data-price="79999" data-category="Mobiles">
+            <div class="item-icon">📱</div>
+            <div class="item-details">
+              <h4>Google Pixel 9 Pro</h4>
+              <span class="category-tag">Mobiles</span>
+              <div class="item-price">₹79,999</div>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+
+          <div class="drag-item" id="item-headphones" draggable="true" ondragstart="handleDragStart(event)" ondragend="handleDragEnd(event)" data-name="Sony WH-1000XM5" data-price="26990" data-category="Audio">
+            <div class="item-icon">🎧</div>
+            <div class="item-details">
+              <h4>Sony WH-1000XM5</h4>
+              <span class="category-tag">Audio</span>
+              <div class="item-price">₹26,990</div>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+
+          <div class="drag-item" id="item-smartwatch" draggable="true" ondragstart="handleDragStart(event)" ondragend="handleDragEnd(event)" data-name="Apple Watch Ultra" data-price="89900" data-category="Wearables">
+            <div class="item-icon">⌚</div>
+            <div class="item-details">
+              <h4>Apple Watch Ultra</h4>
+              <span class="category-tag">Wearables</span>
+              <div class="item-price">₹89,900</div>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+
+          <div class="drag-item" id="item-camera" draggable="true" ondragstart="handleDragStart(event)" ondragend="handleDragEnd(event)" data-name="Sony Alpha A7 IV" data-price="189990" data-category="Photography">
+            <div class="item-icon">📷</div>
+            <div class="item-details">
+              <h4>Sony Alpha A7 IV</h4>
+              <span class="category-tag">Photography</span>
+              <div class="item-price">₹1,89,990</div>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+
+          <div class="drag-item" id="item-keyboard" draggable="true" ondragstart="handleDragStart(event)" ondragend="handleDragEnd(event)" data-name="Keychron Mechanical" data-price="9499" data-category="Accessories">
+            <div class="item-icon">⌨️</div>
+            <div class="item-details">
+              <h4>Keychron Mechanical</h4>
+              <span class="category-tag">Accessories</span>
+              <div class="item-price">₹9,499</div>
+            </div>
+            <div class="drag-handle">⋮⋮</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Target Zone: Droppable Cart / Workspace -->
+      <section class="panel target-panel" id="dropTarget" ondragover="handleDragOver(event)" ondragenter="handleDragEnter(event)" ondragleave="handleDragLeave(event)" ondrop="handleDropToTarget(event)">
+        <div class="panel-header">
+          <h2>🛒 Selected Workspace Cart</h2>
+          <span class="count-badge target-badge" id="cartCount">0 Items</span>
+        </div>
+        <p class="panel-hint">Drop items anywhere inside this highlighted zone</p>
+
+        <div class="drop-zone" id="cartContainer">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🎯</div>
+            <h3>Drop Zone is Ready</h3>
+            <p>Drag items from the left inventory and release them here.</p>
+          </div>
+        </div>
+
+        <!-- Summary & Stats Footer -->
+        <div class="cart-summary" id="cartSummary">
+          <div class="summary-row">
+            <span>Total Items:</span>
+            <strong id="summaryCount">0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Total Estimated Value:</span>
+            <strong class="total-value" id="summaryTotal">₹0</strong>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-clear" onclick="resetAllItems()">Reset All Items</button>
+            <button class="btn btn-checkout" onclick="checkoutItems()">Confirm Selection</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Live Event Log for Teacher / Viva Demonstration -->
+    <div class="event-log-card">
+      <div class="log-header">
+        <h3>⚡ Real-Time Drag &amp; Drop Event Monitor (HTML5 Event Lifecycle)</h3>
+        <button class="btn-sm" onclick="clearEventLogs()">Clear Log</button>
+      </div>
+      <div class="log-terminal" id="eventLogs">
+        <div class="log-entry system">[SYSTEM]: HTML5 Drag & Drop listeners initialized. Waiting for user interaction...</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Internet Programming Lab | EX-2: HTML5 Drag and Drop API Record</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
